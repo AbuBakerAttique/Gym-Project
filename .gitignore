@@ -2,9 +2,14 @@
 .venv/
 venv/
 
+# SSL certificate (auto-generated, never commit private keys)
+server.crt
+server.key
+
 # Personal guides and plans (not part of the app)
 DAY1_GUIDE.md
 WORKPLAN.md
+DEPLOY_GUIDE.md
 
 # Local session history (Day 5 JSON logs)
 sessions/

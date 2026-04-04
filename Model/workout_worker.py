@@ -150,10 +150,11 @@ class WorkoutWorker:
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
+        import mediapipe as _mp
         legacy = use_legacy_solutions()
         if not legacy:
-            from mediapipe.tasks.python.vision.core.image import Image as MpTaskImage
-            from mediapipe.tasks.python.vision.core.image import ImageFormat as MpImageFormat
+            MpTaskImage = _mp.Image
+            MpImageFormat = _mp.ImageFormat
 
         frame_ts_ms = 0
         with create_pose_runner() as pose:

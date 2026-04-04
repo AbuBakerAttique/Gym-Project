@@ -149,8 +149,9 @@ if _USE_LEGACY_SOLUTIONS:
 else:
     from mediapipe.tasks.python import BaseOptions
     from mediapipe.tasks.python.vision import PoseLandmarker, PoseLandmarkerOptions, RunningMode
-    from mediapipe.tasks.python.vision.core.image import Image as MpTaskImage
-    from mediapipe.tasks.python.vision.core.image import ImageFormat as MpImageFormat
+    # mp.Image and mp.ImageFormat are accessible directly on the mediapipe module in 0.10.x
+    MpTaskImage = mp.Image
+    MpImageFormat = mp.ImageFormat
 
     _model_path = _ensure_pose_landmarker_model()
     _pose_runner = PoseLandmarker.create_from_options(
